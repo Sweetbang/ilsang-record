@@ -154,6 +154,20 @@ details p{font-size:14px;line-height:1.8}
 .today-plans .today-plans-empty{color:var(--muted);font-weight:400}
 .today-plans .tomorrow-note{margin-top:8px;background:#FBF3E4;border:1px solid #EBDDBE;border-radius:10px;padding:7px 10px}
 .today-plans .tomorrow-note b{color:#96762E;font-size:13px}
+.ryuto-hero{position:relative;z-index:1;margin-top:14px;background:rgba(255,255,255,.88);border:1px solid #E8CFC9;border-radius:14px;padding:12px 14px 13px;text-align:center}
+.ryuto-hero-label{font-size:11px;font-weight:700;letter-spacing:.14em;color:#B4707F}
+.ryuto-hero-text{font-size:16.5px;font-weight:700;line-height:1.55;color:#54383E;margin-top:5px;font-family:"Noto Serif KR","Noto Serif JP",serif}
+.ryuto-hero-sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.6}
+.ryuto-mini{margin-top:10px;background:#FFF7F5;border:1px solid #F0DAD5;border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.7;color:#7A4A54}
+.ryuto-mini b{color:#B4707F}
+.cheer-big{background:linear-gradient(180deg,#FFF7F5,#FDF0ED);border:1px solid #EFD5D0;border-radius:16px;padding:18px 14px;text-align:center;position:relative}
+.cheer-big::before{content:"💌";position:absolute;top:10px;left:12px;font-size:15px;opacity:.8}
+.cheer-main{font-size:19px;font-weight:700;line-height:1.6;color:#54383E;font-family:"Noto Serif KR","Noto Serif JP",serif;min-height:62px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.cheer-from{font-size:12px;font-weight:700;color:#B4707F;letter-spacing:.06em;margin-top:6px}
+.cheer-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cheer-chip{border:1px solid #EAD2CC;background:#fff;color:#6B4048;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600;line-height:1.4}
+.cheer-chip:nth-child(3n){background:var(--pink-pale)}
+.cheer-chip:nth-child(4n){background:#FBF3E4;border-color:#EBDDBE}
 .check-block{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;background:#FDFBFA}
 .check-head{font-weight:600;font-size:15px;margin-bottom:8px}
 .check-head .note{font-weight:400;margin-left:6px}
@@ -285,6 +299,11 @@ svg text{font-family:inherit}
 <div class="hero-flourish" aria-hidden="true">♡ ✿ ♡</div>
 </div>
 <p class="hero-desc">빵짱만을 위한 일상의 기록이에요. 몸무게・밥・컨디션을 가볍게 기록하면서, 무리하지 않고 즐겁게 이어가요. 기록한 날은, 그것만으로도 정말 대단해요!</p>
+<div class="ryuto-hero" aria-live="polite">
+<div class="ryuto-hero-label">💌 류토쿤의 응원</div>
+<div class="ryuto-hero-text" id="heroCheerText">빵짱 힘내! 오늘도 빵짱은 대단해!</div>
+<div class="ryuto-hero-sub">류토쿤은 언제나 빵짱 편이야. 무리하지 말고, 빵짱의 속도로 가자 ♡</div>
+</div>
 <div class="streak">
 <div class="streak-box"><b id="streakNum">0일분</b><span>기록한 날짜 수</span></div>
 <div class="streak-box"><b id="levelNum">Lv.1</b><span>빵짱 레벨</span></div>
@@ -307,10 +326,47 @@ svg text{font-family:inherit}
 
 <div class="page active" id="page-record">
 
+<section class="card" id="cheer">
+<button class="card-head" type="button" aria-expanded="true"><h2><span class="ico" style="background:var(--pink-soft)">💌</span> 류토쿤의 응원 메시지</h2><span class="chev">⌄</span></button>
+<div class="card-body">
+<p class="sub">힘들 때, 기운이 없을 때, 조금만 더 힘내고 싶을 때 — 류토쿤이 빵짱에게 보내는 응원이에요. 언제든 여기서 힘을 받아 가요.</p>
+<div class="cheer-big">
+<div class="cheer-main" id="cheerMainText">빵짱 힘내! 빵짱은 정말 대단해!</div>
+<div class="cheer-from">— 류토쿤으로부터 ♡</div>
+</div>
+<button class="btn btn-pink" id="cheerNextBtn" type="button" style="margin-top:12px">💌 다른 응원 듣기</button>
+<p class="note" style="margin-top:10px;text-align:center">누를 때마다, 류토쿤의 다른 응원이 나와요</p>
+<div class="cheer-grid" aria-label="류토쿤의 응원 모음">
+<span class="cheer-chip">빵짱 힘내! 💪</span>
+<span class="cheer-chip">빵짱 대단해! 🌸</span>
+<span class="cheer-chip">빵짱, 조금만 더 힘내자~! ✨</span>
+<span class="cheer-chip">빵짱은 정말 열심히 하고 있어!</span>
+<span class="cheer-chip">오늘도 빵짱은 최고야! 🎉</span>
+<span class="cheer-chip">빵짱, 기록한 것만으로도 대단해!</span>
+<span class="cheer-chip">무리하지 않아도 돼, 지금도 충분히 대단해 ♡</span>
+<span class="cheer-chip">빵짱이 열심히 하는 모습, 다 알고 있어!</span>
+<span class="cheer-chip">어제보다 오늘 더 빛나는 빵짱! ✨</span>
+<span class="cheer-chip">천천히 해도 괜찮아, 옆에 있을게</span>
+<span class="cheer-chip">힘들 때는 쉬어도 돼, 혼자가 아니야</span>
+<span class="cheer-chip">빵짱의 속도로 가자, 응원해!</span>
+<span class="cheer-chip">오늘의 빵짱도 정말 예쁘고 대단해! 🍓</span>
+<span class="cheer-chip">조금씩 나아가는 빵짱이 제일 멋져!</span>
+<span class="cheer-chip">빵짱, 잘하고 있어! 정말로!</span>
+<span class="cheer-chip">포기하지 않는 빵짱, 너무 자랑스러워!</span>
+<span class="cheer-chip">빵짱, 오늘도 고생했어, 정말 대단해!</span>
+<span class="cheer-chip">빵짱이 웃으면 류토쿤도 행복해! 😊</span>
+<span class="cheer-chip">언제나 빵짱 편이야! 💌</span>
+<span class="cheer-chip">빵짱, 조금만 더! 할 수 있어!</span>
+</div>
+<div class="ryuto-mini" style="margin-top:14px"><b>류토쿤:</b> 빵짱, 숫자보다 빵짱이 매일 조금씩 노력하는 게 훨씬 대단한 거야. 오늘 힘들면 오늘은 쉬는 것도 대단한 선택이야. 류토쿤은 언제나 빵짱을 응원해!</div>
+</div>
+</section>
+
 <section class="card" id="weight">
 <button class="card-head" type="button" aria-expanded="true"><h2><span class="ico" style="background:var(--pink-soft)">⚖️</span> 몸무게 기록</h2><span class="chev">⌄</span></button>
 <div class="card-body">
 <p class="sub">빵짱, 숫자는 적이 아니에요. 몸의 리듬을 알기 위한 메모예요. 늘어난 날도 줄어든 날도, 그대로 골라도 괜찮아요.</p>
+<div class="ryuto-mini"><b>💌 류토쿤:</b> 빵짱 힘내! 숫자가 늘어난 날도, 빵짱이 대단한 건 변하지 않아. 조금만 더, 빵짱의 속도로 가자~!</div>
 <div class="big-weight">
 <select id="weightInput" aria-label="몸무게 kg"></select>
 <span>kg</span>
@@ -345,6 +401,7 @@ svg text{font-family:inherit}
 <button class="card-head" type="button" aria-expanded="true"><h2><span class="ico" style="background:var(--peach-soft)">🍚</span> 오늘의 밥</h2><span class="chev">⌄</span></button>
 <div class="card-body">
 <p class="sub">먹은 것을 그대로 써 주세요. 「샐러드 치킨이랑 삶은 달걀」처럼 짧게 써도 괜찮아요. 영양 체크로 균형을 살펴봐요.</p>
+<div class="ryuto-mini"><b>💌 류토쿤:</b> 빵짱 대단해! 맛있게 먹는 것도 대단한 일이야. 오늘 밥도 기록해 줘서 고마워, 빵짱!</div>
 <div class="meal-block"><div class="meal-head"><span>🌅 아침밥</span><span>눌러서 추가</span></div>
 <textarea id="mealBreakfast" placeholder="예: 오트밀, 요거트, 바나나"></textarea>
 <div class="chips" style="margin-top:8px" data-target="mealBreakfast">
@@ -387,6 +444,7 @@ svg text{font-family:inherit}
 <button class="card-head" type="button" aria-expanded="false"><h2><span class="ico" style="background:var(--mint-soft)">🏃‍♀️</span> 운동・생활</h2><span class="chev">⌄</span></button>
 <div class="card-body">
 <p class="sub">작은 움직임도 훌륭한 운동이에요. 걷기만 해도 써서 칭찬해 줘요.</p>
+<div class="ryuto-mini"><b>💌 류토쿤:</b> 빵짱, 조금만 더 힘내자~! 5분만 움직여도 대단해. 안 한 날도 괜찮아, 빵짱은 매일 대단해!</div>
 <label>오늘의 운동 메뉴</label>
 <div class="chips" id="exerciseChips">
 <button class="chip toggle-mint">걷기</button><button class="chip toggle-mint">근력 운동</button><button class="chip toggle-mint">스트레칭</button><button class="chip toggle-mint">요가</button><button class="chip toggle-mint">러닝</button><button class="chip toggle-mint">댄스</button><button class="chip toggle-mint">쉬는 날 (휴식일)</button>
@@ -417,6 +475,7 @@ svg text{font-family:inherit}
 <button class="card-head" type="button" aria-expanded="true"><h2><span class="ico" style="background:var(--lav-soft)">🌡️</span> 컨디션・몸의 이상 메모</h2><span class="chev">⌄</span></button>
 <div class="card-body">
 <p class="sub">「뭔가 이상한데?」라고 느끼면 여기에 남겨 주세요. 계속되는 이상은 패턴이 보이기 시작해요. 힘든 증상이 계속될 때는 병원에 가 주세요.</p>
+<div class="ryuto-mini"><b>💌 류토쿤:</b> 빵짱, 힘든 날은 무리하지 마. 쉬는 빵짱도, 열심히 하는 빵짱도, 둘 다 대단해. 류토쿤이 옆에 있어.</div>
 <label>오늘의 기분</label>
 <div class="mood-row" id="moodRow">
 <button class="mood" data-mood="최고">😆<small>최고</small></button>
@@ -506,6 +565,7 @@ svg text{font-family:inherit}
 <button class="btn btn-ghost" id="downloadBtn">⬇️ 텍스트로 저장하기</button>
 </div>
 <button class="btn btn-ghost" id="exportAllBtn" type="button" style="margin-top:10px;width:100%">⬇️ 전체 기록 내보내기 (저장된 모든 날)</button>
+<div class="ryuto-mini"><b>💌 류토쿤:</b> 빵짱 힘내! 오늘 기록을 마치는 빵짱은 정말 대단해. 조금만 더가 아니라, 오늘은 여기까지로도 충분히 대단해!</div>
 <button class="btn btn-pink" id="finishBtn" style="margin-top:10px">🎉 오늘 기록 완료하기</button>
 <div id="finishMsg" class="comment" style="display:none;text-align:center"></div>
 </div>
@@ -962,7 +1022,7 @@ $("waterText").textContent = state.water + "잔 (약 " + (state.water*200) + "ml
 }
 $("waterPlus").addEventListener("click", function(){ if(state.water<12) state.water++; renderWater();});
 $("waterMinus").addEventListener("click", function(){ if(state.water>0) state.water--; renderWater();});
-var praises = ["대단해요! 대단해요! 잘했어요, 빵짱 🌸","멋져요! 빵짱, 제대로 했네요 ✨","꽃 도장! 그 기세예요, 빵짱 💮"];
+var praises = ["대단해요! 대단해요! 잘했어요, 빵짱 🌸","멋져요! 빵짱, 제대로 했네요 ✨","꽃 도장! 그 기세예요, 빵짱 💮","류토쿤: 빵짱 힘내! 빵짱 대단해! 💌","류토쿤: 빵짱, 조금만 더 힘내자~! 정말 잘하고 있어!","류토쿤: 빵짱은 오늘도 최고야! 자랑스러워! 🎉","류토쿤: 빵짱, 그 한 걸음이 정말 대단해!"];
 document.querySelectorAll("[data-mission]").forEach(function(b){
 b.addEventListener("click", function(){
 var wasDone = b.classList.contains("done");
@@ -1514,9 +1574,11 @@ toast("전체 기록을 저장했어요 ⬇️");
 });
 $("finishBtn").addEventListener("click", function(){
 var msgs = [
-"오늘도 기록했네요, 빵짱. 그게 가장 멋진 일이에요 🎉 천천히 쉬어 주세요.",
-"완벽한 날이 아니어도 괜찮아요. 쓸 수 있었던 오늘은, 분명 앞으로 나아간 날이에요, 빵짱 🌷",
-"자신의 몸과 마주한 하루, 수고했어요, 빵짱. 내일도 자신의 속도로 가요 🍓"
+"오늘도 기록했네요, 빵짱. 그게 가장 멋진 일이에요 🎉 천천히 쉬어 주세요. — 류토쿤: 빵짱 대단해! 오늘도 정말 고생했어!",
+"완벽한 날이 아니어도 괜찮아요. 쓸 수 있었던 오늘은, 분명 앞으로 나아간 날이에요, 빵짱 🌷 — 류토쿤: 빵짱 힘내! 조금만 더, 빵짱의 속도로 가자!",
+"자신의 몸과 마주한 하루, 수고했어요, 빵짱. 내일도 자신의 속도로 가요 🍓 — 류토쿤: 빵짱은 최고야! 언제나 빵짱 편이야!",
+"빵짱, 오늘도 정말 대단해! 기록한 빵짱이 제일 멋져. 푹 쉬어 줘 — 류토쿤 💌",
+"빵짱 힘내! 힘들었던 날도, 웃었던 날도, 전부 빵짱이 열심히 산 증거야. 자랑스러워 — 류토쿤"
 ];
 var m = $("finishMsg"); m.style.display="block";
 m.textContent = msgs[Math.floor(Math.random()*msgs.length)];
@@ -2101,6 +2163,53 @@ var newsRb = $("newsRefreshBtn"); if (newsRb) newsRb.addEventListener("click", l
 initDate(); renderWater(); restoreEntry(); renderChart(); renderCalendar(); updatePromptPreview();
 
 
+</script>
+<script>
+(function(){
+var RYUTO_CHEERS=[
+"빵짱 힘내! 빵짱은 정말 대단해!",
+"빵짱 대단해! 오늘도 최고야!",
+"빵짱, 조금만 더 힘내자~! 할 수 있어!",
+"빵짱은 정말 열심히 하고 있어! 다 알고 있어!",
+"오늘도 빵짱은 대단해! 기록한 것만으로도 대단해!",
+"빵짱, 무리하지 않아도 돼. 지금도 충분히 대단해 ♡",
+"빵짱, 어제보다 오늘 더 빛나고 있어!",
+"천천히 해도 괜찮아. 류토쿤은 언제나 빵짱 편이야",
+"빵짱, 힘들 때는 쉬어도 돼. 혼자가 아니야",
+"빵짱의 속도로 가자! 류토쿤이 응원해!",
+"오늘의 빵짱도 정말 예쁘고 대단해!",
+"조금씩 나아가는 빵짱이 제일 멋져!",
+"빵짱, 잘하고 있어! 정말로 잘하고 있어!",
+"포기하지 않는 빵짱, 너무 자랑스러워!",
+"빵짱, 오늘도 고생했어. 정말 대단해!",
+"빵짱이 웃으면 류토쿤도 행복해!",
+"빵짱, 조금만 더! 류토쿤이 옆에 있어!",
+"빵짱 힘내! 내일의 빵짱도 응원해!",
+"빵짱 대단해! 작은 한 걸음이 큰 대단함이야!",
+"빵짱, 오늘 힘들었으면 오늘은 푹 쉬어. 그것도 대단해!"
+];
+var idx=-1;
+function pickCheer(){
+  var n=Math.floor(Math.random()*RYUTO_CHEERS.length);
+  if(n===idx) n=(n+1)%RYUTO_CHEERS.length;
+  idx=n; return RYUTO_CHEERS[n];
+}
+function dailyCheer(){
+  var d=new Date(); var seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+  return RYUTO_CHEERS[seed%RYUTO_CHEERS.length];
+}
+var hero=document.getElementById("heroCheerText");
+if(hero) hero.textContent=dailyCheer();
+var main=document.getElementById("cheerMainText");
+if(main) main.textContent=dailyCheer();
+var btn=document.getElementById("cheerNextBtn");
+if(btn) btn.addEventListener("click",function(){
+  var t=pickCheer();
+  if(main) main.textContent=t;
+  if(hero) hero.textContent=t;
+  try{ if(typeof toast==="function") toast("류토쿤: "+t); }catch(e){}
+});
+})();
 </script>
 </body>
 </html>
