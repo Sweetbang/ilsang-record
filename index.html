@@ -168,6 +168,8 @@ details p{font-size:14px;line-height:1.8}
 .news-text{flex:1;min-width:0;display:block}
 .news-main{display:block;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 .news-trans-note{display:inline-block;margin-left:6px;background:var(--lav-soft);border:1px solid #DCD4EE;color:#7A6CA8;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:600;vertical-align:middle;white-space:nowrap}
+.news-src{display:inline-block;background:var(--pink-soft);border:1px solid #E8CFC9;color:#8A4E5C;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;vertical-align:2px;margin-right:7px;white-space:nowrap}
+.news-sources{font-size:11.5px;color:var(--muted);font-weight:500;margin-left:8px;letter-spacing:.01em}
 .check-link{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;text-decoration:none;color:#8A4E5C;background:var(--pink-soft);border:1px solid #E8CFC9;border-radius:999px;padding:8px 14px}
 .cal-nav{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
 .cal-nav b{font-size:17px;font-weight:600}
@@ -713,21 +715,21 @@ svg text{font-family:inherit}
 <section class="card" id="news">
 <button class="card-head" type="button" aria-expanded="true"><h2><span class="ico" style="background:var(--lav-soft)">📰</span> 오늘 뉴스 헤드라인</h2><span class="chev">⌄</span></button>
 <div class="card-body">
-<p class="sub">궁금한 헤드라인을 누르면, 그 기사를 읽을 수 있어요. 페이지를 열면 최신 헤드라인을 불러와요. 불러오지 못할 때는 마지막으로 저장해 둔 헤드라인을 보여주고, 아래 링크에서 지금 소식을 볼 수 있어요. 일본 소식도 한국어로 전하는 헤드라인만 보여줘요.</p>
+<p class="sub">궁금한 헤드라인을 누르면, 그 기사를 읽을 수 있어요. 페이지를 열면 최신 헤드라인을 불러와요. 불러오지 못할 때는 마지막으로 저장해 둔 헤드라인을 보여주고, 아래 링크에서 지금 소식을 볼 수 있어요. 일본 뉴스는 일본 언론의 일본어 헤드라인을, 한국 뉴스는 한국 언론의 헤드라인을, 한 회사에 치우치지 않게 여러 회사에서 골고루 모아 보여줘요. 각 헤드라인 앞에는 어느 회사의 기사인지 표시돼요.</p>
 <p class="note" id="newsUpdated" style="margin-top:0"></p>
 <div class="check-block">
-<div class="check-head">🇯🇵 일본 뉴스<span class="news-trans-note">한국어 헤드라인</span></div>
+<div class="check-head">🇯🇵 일본 뉴스<span class="news-sources">NHK・朝日新聞・時事通信・Yahoo!ニュース</span></div>
 <ul class="news-list" id="newsJpList">
 <li class="note" style="list-style:none">최신 헤드라인을 불러오고 있어요…</li>
 </ul>
-<a class="check-link" href="https://news.naver.com" target="_blank" rel="noopener">NAVER 뉴스에서 최신 보기 →</a>
+<a class="check-link" href="https://news.yahoo.co.jp/" target="_blank" rel="noopener">Yahoo!ニュース에서 최신 보기 →</a>
 </div>
 <div class="check-block">
-<div class="check-head">🇰🇷 한국 뉴스 (사회)</div>
+<div class="check-head">🇰🇷 한국 뉴스<span class="news-sources">연합뉴스・한겨레・경향신문・동아일보・조선일보・SBS</span></div>
 <ul class="news-list" id="newsKrList">
 <li class="note" style="list-style:none">최신 헤드라인을 불러오고 있어요…</li>
 </ul>
-<a class="check-link" href="https://news.naver.com/section/102" target="_blank" rel="noopener">NAVER 뉴스 (사회)에서 최신 보기 →</a>
+<a class="check-link" href="https://news.naver.com" target="_blank" rel="noopener">NAVER 뉴스에서 최신 보기 →</a>
 </div>
 <button type="button" class="check-link" id="newsRefreshBtn" style="cursor:pointer;font:inherit;margin-top:12px">🔄 뉴스 새로고침</button>
 </div>
@@ -1833,7 +1835,7 @@ navigator.clipboard.writeText(text).then(function(){ toast("복사했어요! Cla
 } else fallbackCopy(text);
 });
 /* ===== 운세・날씨・뉴스 자동 업데이트 (페이지를 열 때마다 오늘 날짜 기준으로 갱신) ===== */
-var DIARY_SNAPSHOT = {"asOf": "2026-12-09T19:53+09:00", "wx": {"current": {"time": "2026-12-09T19:45", "interval": 900, "temperature_2m": 8.7, "weather_code": 51}, "daily": {"time": ["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15"], "weather_code": [61, 61, 61, 3, 3, 80, 51], "temperature_2m_max": [11.6, 9.2, 14.2, 12.7, 9.8, 10.0, 8.9], "temperature_2m_min": [7.8, 6.7, 7.3, 9.2, 7.4, 6.6, 2.7], "precipitation_probability_max": [100, 84, 76, 26, 24, 80, 39]}, "hourly": {"time": ["2026-12-09T00:00", "2026-12-09T01:00", "2026-12-09T02:00", "2026-12-09T03:00", "2026-12-09T04:00", "2026-12-09T05:00", "2026-12-09T06:00", "2026-12-09T07:00", "2026-12-09T08:00", "2026-12-09T09:00", "2026-12-09T10:00", "2026-12-09T11:00", "2026-12-09T12:00", "2026-12-09T13:00", "2026-12-09T14:00", "2026-12-09T15:00", "2026-12-09T16:00", "2026-12-09T17:00", "2026-12-09T18:00", "2026-12-09T19:00", "2026-12-09T20:00", "2026-12-09T21:00", "2026-12-09T22:00", "2026-12-09T23:00"], "temperature_2m": [11.6, 11.4, 11.3, 10.9, 10.4, 10.3, 10.0, 9.7, 9.8, 9.8, 9.9, 9.9, 10.1, 10.3, 9.9, 9.6, 9.2, 8.9, 8.8, 8.8, 8.6, 8.4, 8.2, 8.0], "precipitation_probability": [100, 100, 100, 100, 97, 93, 90, 87, 84, 84, 88, 95, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 96, 91], "weather_code": [51, 51, 3, 51, 51, 3, 3, 3, 3, 3, 3, 3, 55, 3, 51, 61, 51, 51, 51, 51, 51, 51, 51, 3]}}, "jp": [{"title": "출산휴가 갔지만 “1600만원 보너스까지 다 받겠다”…일본 시장에 민심 갈린 이유 [이윤정 기자의 소소월드] - 경향신문", "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBtQ2YzUlpjeHYyWGZUQTF3LV9LTklEUGFxRUtyOVBZV0o1R0NHNl9ldDdUWkNrdjMySGUxT092TFpoOG1ZekRwV2ZQeldyMENyOTFvVjlub2l2dw?oc=5"}, {"title": "[속보]트럼프 “정부 셧다운되면 한국·일본·우크라에 지원할 돈 없을 것” - 경향신문", "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1MaUJucTlxT0hnZExVaDNfangwTmU1R0RfWU9KQ3pKTWRxOThfTVhadFRqVTFjSW9mODVRYkVvekszWnc1MlNqUHdsODFKMnhlb1ZYdzFTQlpmUQ?oc=5"}, {"title": "트럼프 \"연방정부 셧다운 시 일본·한국에도 영향 줄 것\" - MBC 뉴스", "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5RN2NnNUJiMVU0QTQ3VTg5ZUdxOGZ5VEN5dENGZS1JZEM5RzFmbDUwN3BhclFiWnNyRzgwREI3MG1WVjQ4YnBGbEVTeUEwNjVTUVpuZ2ZSMEc5S25PdzNFQ2hnVlgwV2E0SEwtamluMnZ1OWRi0gF0QVVfeXFMTlhTNk14TDJ4dEZlNG00ajhwVGQtSmh4Z3NjT3gwNzh5UmNaam40NEFoTkNVWU5WY0VRdVhwd3kxTUNuRV9xUTJDd1dodnh0aWZfMHEzUW1xb1AtemVjNktZcU5VMFR6Vk1BamFRV0loTnBmOWk?oc=5"}, {"title": "'해외미군 철수' 거론 트럼프 \"셧다운시 한국·일본도 영향\"(종합) - 연합뉴스", "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1iN0xTYU9uVW5abnRFMEtIdTFFWi1Gdkd5SVp1MzNHMEVxNmRaZGltMEF3WnY2WnZXeWY5dlR1dlFWaEl4LURHZElHSTdMUVFITk14VHB0WWw1ZUXSAWBBVV95cUxNUENwUTdtbzJmZExlbS1xRmNjc1Bnc2o1OXFXek9lLURIVkRKWmRMZE1QMk9iYzVrcW56d3JINzMyRXNYcWs5VGQzVnZxd1I4WXppVjJ1Y19PRUlfSHR5aUY?oc=5"}, {"title": "\"야동 배우 같다\"...일본 여성 성희롱한 한국 택시기사 [앵커리포트] - YTN", "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9rYmlkY0JyS28wejRBbFFya0pJV292R0djZ0laTmhpSXBlZjh1NW5IaWd3VU5wSmFsQkRpLXE4cEUyNlhodnhEMHZIai10dU5iT3dNa1RCYzlFWUdaRFE?oc=5"}], "kr": [{"title": "'의자 묶여 숨진 장애인' 사건 내일 1심 선고…\"앉기도 힘들었다\"", "link": "https://www.yna.co.kr/view/AKR20261209169300004"}, {"title": "[속보] 서울고법, 14일 오후 3시 전체판사회의", "link": "https://www.yna.co.kr/view/AKR20261209169800004"}, {"title": "'강도살인' 지성오, 여자친구 흉기협박 집유 기간 범행했다", "link": "https://www.yna.co.kr/view/AKR20261209159100063"}, {"title": "토마토 바이러스 피해 농가들 \"손실보상 기준 마련하라\"", "link": "https://www.yna.co.kr/view/AKR20261209162400055"}]};
+var DIARY_SNAPSHOT = {"asOf": "2026-12-09T20:23+09:00", "wx": {"current": {"time": "2026-12-09T19:45", "interval": 900, "temperature_2m": 8.7, "weather_code": 51}, "daily": {"time": ["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15"], "weather_code": [61, 61, 61, 3, 3, 80, 51], "temperature_2m_max": [11.6, 9.2, 14.2, 12.7, 9.8, 10.0, 8.9], "temperature_2m_min": [7.8, 6.7, 7.3, 9.2, 7.4, 6.6, 2.7], "precipitation_probability_max": [100, 84, 76, 26, 24, 80, 39]}, "hourly": {"time": ["2026-12-09T00:00", "2026-12-09T01:00", "2026-12-09T02:00", "2026-12-09T03:00", "2026-12-09T04:00", "2026-12-09T05:00", "2026-12-09T06:00", "2026-12-09T07:00", "2026-12-09T08:00", "2026-12-09T09:00", "2026-12-09T10:00", "2026-12-09T11:00", "2026-12-09T12:00", "2026-12-09T13:00", "2026-12-09T14:00", "2026-12-09T15:00", "2026-12-09T16:00", "2026-12-09T17:00", "2026-12-09T18:00", "2026-12-09T19:00", "2026-12-09T20:00", "2026-12-09T21:00", "2026-12-09T22:00", "2026-12-09T23:00"], "temperature_2m": [11.6, 11.4, 11.3, 10.9, 10.4, 10.3, 10.0, 9.7, 9.8, 9.8, 9.9, 9.9, 10.1, 10.3, 9.9, 9.6, 9.2, 8.9, 8.8, 8.8, 8.6, 8.4, 8.2, 8.0], "precipitation_probability": [100, 100, 100, 100, 97, 93, 90, 87, 84, 84, 88, 95, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 96, 91], "weather_code": [51, 51, 3, 51, 51, 3, 3, 3, 3, 3, 3, 3, 55, 3, 51, 61, 51, 51, 51, 51, 51, 51, 51, 3]}}, "jp": [{"title": "横浜園芸博、3月開催まで「あと100日」　ゆず・芦田愛菜さんPR", "link": "http://www.asahi.com/articles/ASVD933TTVD9ULOB00SM.html?ref=rss", "source": "朝日新聞"}, {"title": "JALとANAのシステム障害が復旧", "link": "https://news.yahoo.co.jp/pickup/6605630?source=rss", "source": "Yahoo!ニュース"}, {"title": "名古屋駅前のナナちゃん、クリスマスツリーに　巨大人形に電球2千個", "link": "http://www.asahi.com/articles/ASVD920RZVD9OIPE00FM.html?ref=rss", "source": "朝日新聞"}, {"title": "数学の難問「ＡＢＣ予想」、ＡＩで証明か　アンソロピックの学者が主張", "link": "https://www.jiji.com/jc/article?k=2026120900963&g=int&m=rss", "source": "時事通信"}, {"title": "連続勤務、１３日超を規制へ　厚労省、例外措置も", "link": "https://www.jiji.com/jc/article?k=2026120900976&g=soc&m=rss", "source": "時事通信"}, {"title": "伊達政宗の白装束 逸話は本当?", "link": "https://news.yahoo.co.jp/pickup/6605623?source=rss", "source": "Yahoo!ニュース"}], "kr": [{"title": "[날씨] 목요일 전국 흐리고 비…강원 산지는 30㎝ 이상 눈", "link": "https://www.yna.co.kr/view/AKR20261209164400004", "source": "연합뉴스"}, {"title": "12월 10일 한겨레 그림판", "link": "https://www.hani.co.kr/arti/cartoon/hanicartoon/1291299.html", "source": "한겨레"}, {"title": "‘탁구 천재’ 15세 이승수, 보람할렐루야 입단", "link": "https://www.khan.co.kr/article/202612092020005/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news", "source": "경향신문"}, {"title": "‘제2우주센터’도 전남 고흥에…나로우주센터 인근에 짓는다", "link": "https://www.donga.com/news/It/article/all/20261209/135172114/1", "source": "동아일보"}, {"title": "금융 당국, ‘회계기준 위반’ 휴민로보틱스 등 5곳 제재", "link": "https://www.chosun.com/economy/stock-finance/2026/12/09/MZTGKNJQGYZDSZRXGRTDQZBYME/", "source": "조선일보"}, {"title": "쪽방촌 정비 현장 둘러본 이 대통령 \"보상이나 이주 대책 있나\"", "link": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008885563&plink=RSSLINK&cooper=RSSREADER", "source": "SBS"}]};
 var weatherStampText = "";
 var wxHasData = false;
 var newsFeedState = { newsJpList: "none", newsKrList: "none" };
@@ -1856,7 +1858,7 @@ var el = $("newsUpdated"); if (!el) return;
 var states = [newsFeedState.newsJpList, newsFeedState.newsKrList];
 if (states.indexOf("none") >= 0) return;
 if (states.indexOf("snapshot") >= 0){
-el.textContent = "\uD83D\uDD52 " + snapshotTimeLabel() + "에 저장해 둔 헤드라인을 보여주고 있어요. 지금 소식은 아래 NAVER 뉴스 링크에서 볼 수 있어요";
+el.textContent = "\uD83D\uDD52 " + snapshotTimeLabel() + "에 저장해 둔 헤드라인을 보여주고 있어요. 지금 소식은 아래 뉴스 링크에서 볼 수 있어요";
 } else {
 var now = new Date();
 el.textContent = "\uD83D\uDD52 " + todayLabel(now) + " " + String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0") + " 기준 최신 헤드라인이에요";
@@ -1969,13 +1971,29 @@ if (!window.fetch){ weatherFail(); return; }
 var url = "https://api.open-meteo.com/v1/forecast?latitude=35.6555&longitude=139.3389&current=temperature_2m,weather_code&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=7";
 fetchWithTimeout(url, 8000).then(function(r){ if (!r.ok) throw new Error("wx"); return r.json(); }).then(function(data){ var now = new Date(); weatherStampText = "🕒 " + todayLabel(now) + " " + String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0") + "에 최신 예보로 업데이트했어요 (하치오지・Open-Meteo 예보)"; renderWeather(data); }).catch(weatherFail);
 }
-var NEWS_FEEDS = [
-{ ul: "newsJpList", count: 5, feed: "https://news.google.com/rss/search?q=%EC%9D%BC%EB%B3%B8&hl=ko&gl=KR&ceid=KR:ko", translate: false },
-{ ul: "newsKrList", count: 4, feed: "https://www.yna.co.kr/rss/society.xml", translate: false }
+var NEWS_GROUPS = [
+{ ul: "newsJpList", count: 6, sources: [
+{ name: "NHK", feed: "https://www3.nhk.or.jp/rss/news/cat0.xml" },
+{ name: "朝日新聞", feed: "https://rss.asahi.com/rss/asahi/newsheadlines.rdf" },
+{ name: "時事通信", feed: "https://www.jiji.com/rss/ranking.rdf" },
+{ name: "Yahoo!ニュース", feed: "https://news.yahoo.co.jp/rss/topics/top-picks.xml" }
+]},
+{ ul: "newsKrList", count: 6, sources: [
+{ name: "연합뉴스", feed: "https://www.yna.co.kr/rss/news.xml" },
+{ name: "한겨레", feed: "https://www.hani.co.kr/rss/" },
+{ name: "경향신문", feed: "https://www.khan.co.kr/rss/rssdata/total_news.xml" },
+{ name: "동아일보", feed: "https://rss.donga.com/total.xml" },
+{ name: "조선일보", feed: "https://www.chosun.com/arc/outboundfeeds/rss/?outputType=xml" },
+{ name: "SBS", feed: "https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=01&plink=RSSREADER" }
+]}
 ];
 var newsLoadedCount = 0;
 function newsStamp(){ updateNewsStamp(); }
-function renderNewsItems(ul, items, count, shouldTranslate){
+function cleanNewsTitle(t){
+if (!t) return "";
+return String(t).replace(/<!\[CDATA\[|\]\]>/g, "").replace(/\s+/g, " ").trim();
+}
+function renderNewsItems(ul, items, count){
 ul.innerHTML = "";
 var sliced = items.slice(0, count);
 sliced.forEach(function(it){
@@ -1984,7 +2002,9 @@ var li = document.createElement("li");
 var a = document.createElement("a");
 a.href = it.link; a.target = "_blank"; a.rel = "noopener";
 var wrap = document.createElement("span"); wrap.className = "news-text";
-var s = document.createElement("span"); s.className = "news-main"; s.textContent = it.title;
+var s = document.createElement("span"); s.className = "news-main";
+if (it.source){ var b = document.createElement("span"); b.className = "news-src"; b.textContent = it.source; s.appendChild(b); }
+s.appendChild(document.createTextNode(it.title));
 wrap.appendChild(s);
 var ar = document.createElement("span"); ar.className = "news-arrow"; ar.textContent = "기사 읽기 ›";
 a.appendChild(wrap); a.appendChild(ar); li.appendChild(a); ul.appendChild(li);
@@ -1997,30 +2017,58 @@ var li = document.createElement("li"); li.className = "note"; li.style.listStyle
 li.textContent = "최신 헤드라인을 불러오지 못했어요. 아래 링크에서 최신 뉴스를 확인해 주세요.";
 ul.appendChild(li);
 }
-function loadOneFeed(cfg){
-var ul = $(cfg.ul); if (!ul) return;
-var snapItems = (cfg.ul === "newsJpList") ? DIARY_SNAPSHOT.jp : DIARY_SNAPSHOT.kr;
-if (snapItems && snapItems.length && newsFeedState[cfg.ul] !== "live"){
-try { renderNewsItems(ul, snapItems, cfg.count, false); if (newsFeedState[cfg.ul] !== "live") newsFeedState[cfg.ul] = "snapshot"; updateNewsStamp(); } catch(e){}
-}
-if (!window.fetch){ if (newsFeedState[cfg.ul] === "none") newsFail(ul); return; }
-var viaJson = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(cfg.feed);
-fetchWithTimeout(viaJson, 8000).then(function(r){ if (!r.ok) throw new Error("rss"); return r.json(); })
-.then(function(j){ if (!j || j.status !== "ok" || !j.items || !j.items.length) throw new Error("rss"); renderNewsItems(ul, j.items, cfg.count, !!cfg.translate); newsFeedState[cfg.ul] = "live"; updateNewsStamp(); })
+function fetchOneSource(src){
+var viaJson = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(src.feed);
+return fetchWithTimeout(viaJson, 8000).then(function(r){ if (!r.ok) throw new Error("rss"); return r.json(); })
+.then(function(j){
+if (!j || j.status !== "ok" || !j.items || !j.items.length) throw new Error("rss");
+return j.items.map(function(it){ return { title: cleanNewsTitle(it.title), link: it.link, source: src.name }; }).filter(function(it){ return it.title && it.link; });
+})
 .catch(function(){
-var viaProxy = "https://api.allorigins.win/raw?url=" + encodeURIComponent(cfg.feed);
+var viaProxy = "https://api.allorigins.win/raw?url=" + encodeURIComponent(src.feed);
 return fetchWithTimeout(viaProxy, 8000).then(function(r){ if (!r.ok) throw new Error("proxy"); return r.text(); }).then(function(xmlText){
 var doc = new DOMParser().parseFromString(xmlText, "text/xml");
 var nodes = doc.querySelectorAll("item");
 var items = [];
-nodes.forEach(function(n){ var t = n.querySelector("title"), l = n.querySelector("link"); if (t && l) items.push({ title: t.textContent, link: l.textContent }); });
+nodes.forEach(function(n){ var t = n.querySelector("title"), l = n.querySelector("link"); if (t && l) items.push({ title: cleanNewsTitle(t.textContent), link: l.textContent.trim(), source: src.name }); });
+items = items.filter(function(it){ return it.title && it.link; });
 if (!items.length) throw new Error("proxy");
-renderNewsItems(ul, items, cfg.count, !!cfg.translate); newsFeedState[cfg.ul] = "live"; updateNewsStamp();
+return items;
 });
 })
-.catch(function(){ if (newsFeedState[cfg.ul] === "none") newsFail(ul); });
+.catch(function(){ return []; });
 }
-function loadNews(){ newsLoadedCount = 0; newsFeedState = { newsJpList: "none", newsKrList: "none" }; NEWS_FEEDS.forEach(loadOneFeed); }
+function interleaveNews(perSource, count){
+var out = []; var seen = {}; var ptr = perSource.map(function(){ return 0; }); var progressed = true;
+while (out.length < count && progressed){
+progressed = false;
+perSource.forEach(function(list, si){
+if (out.length >= count) return;
+while (ptr[si] < list.length){
+var it = list[ptr[si]++];
+var key = it.title.replace(/\s+/g, "").slice(0, 40);
+if (seen[key]) continue;
+seen[key] = 1; out.push(it); progressed = true; break;
+}
+});
+}
+return out;
+}
+function loadOneGroup(cfg){
+var ul = $(cfg.ul); if (!ul) return;
+var snapItems = (cfg.ul === "newsJpList") ? DIARY_SNAPSHOT.jp : DIARY_SNAPSHOT.kr;
+if (snapItems && snapItems.length && newsFeedState[cfg.ul] !== "live"){
+try { renderNewsItems(ul, snapItems, cfg.count); if (newsFeedState[cfg.ul] !== "live") newsFeedState[cfg.ul] = "snapshot"; updateNewsStamp(); } catch(e){}
+}
+if (!window.fetch){ if (newsFeedState[cfg.ul] === "none") newsFail(ul); return; }
+var jobs = cfg.sources.map(function(src){ return fetchOneSource(src).then(function(items){ return items.slice(0, 4); }); });
+Promise.all(jobs).then(function(perSource){
+var merged = interleaveNews(perSource, cfg.count);
+if (!merged.length) throw new Error("empty");
+renderNewsItems(ul, merged, cfg.count); newsFeedState[cfg.ul] = "live"; updateNewsStamp();
+}).catch(function(){ if (newsFeedState[cfg.ul] === "none") newsFail(ul); });
+}
+function loadNews(){ newsLoadedCount = 0; newsFeedState = { newsJpList: "none", newsKrList: "none" }; NEWS_GROUPS.forEach(loadOneGroup); }
 renderDailyFortune();
 renderSnapshotWeather();
 loadWeather();
